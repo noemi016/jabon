@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JABÓN ReciClean | Emprendimiento Químico y Sostenible</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de Iconos (Font Awesome) para el WhatsApp -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Configuración de la fuente Inter (limpia y formal) */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-color: #f8f0f0; /* Color de fallback */
+        }
+
+        /* --- Estilo del Fondo Degradado con Partículas Animadas --- */
+        #background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10; /* Para que esté detrás de todo el contenido */
+            background: linear-gradient(135deg, #f06292 0%, #ba68c8 100%); /* Rosa a Lila */
+            overflow: hidden;
+        }
+
+        /* Animación de las partículas/burbujas/moléculas */
+        @keyframes flow {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; border-radius: 30%; }
+            100% { transform: translateY(-1000px) rotate(360deg); opacity: 0; border-radius: 50%; }
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Título Llamativo */
+        .page-title {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        /* Estilo para las tarjetas de contenido con buen contraste */
+        .content-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 20px 25px -5px rgba(241, 239, 239, 0.1), 0 10px 10px -5px rgba(240, 237, 237, 0.04);
+        }
+
+        /* Estilo para los títulos de sección dentro de las tarjetas */
+        .section-heading {
+            border-left: 5px solid #ba68c8;
+            padding-left: 1rem;
+        }
+
+        /* Oculta la barra de desplazamiento horizontal en el main */
+        main {
+            overflow-y: auto;
+            max-height: calc(100vh - 80px); /* 100vh menos la altura del header/footer, ajustado para el ejemplo */
+        }
+        
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Contenedor del Fondo Degradado y Partículas (Z-index -10) -->
+    <div id="background-container"></div>
+
+    <!-- Encabezado y Navegación (Header) -->
+    <header class="sticky top-0 z-40 bg-white bg-opacity-95 shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="text-2xl page-title text-[#ba68c8] mb-2 md:mb-0">
+                JABÓN ReciClean
+            </div>
+            <nav id="navbar" class="space-x-4">
+                <!-- Los enlaces ahora solo actualizarán el hash, el JS se encarga de cambiar el contenido -->
+                <a href="#inicio" class="text-sm font-medium hover:text-[#f06292] transition duration-300">INICIO</a>
+                <a href="#historia" class="text-sm font-medium hover:text-[#f06292] transition duration-300">HISTORIA</a>
+                <a href="#materiales" class="text-sm font-medium hover:text-[#f06292] transition duration-300">MATERIALES</a>
+                <a href="#saponificacion" class="text-sm font-medium hover:text-[#f06292] transition duration-300">SAPONIFICACIÓN</a>
+                <a href="#quimica" class="text-sm font-medium hover:text-[#f06292] transition duration-300">QUÍMICA</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido Principal - Cada sección aparecerá de forma independiente -->
+    <main class="container mx-auto px-4 py-12 md:py-20 space-y-16">
+
+        <!-- 1. Sección de INICIO (Inicialmente oculta, se muestra en el script) -->
+        <!-- Se utilizan las clases 'min-h-screen' y 'flex' para centrar el contenido de la portada -->
+        <section id="inicio" class="min-h-screen pt-12 hidden">
+            <div class="content-card p-8 md:p-12 rounded-2xl max-w-4xl text-center w-full">
+                <h1 class="text-5xl md:text-6xl font-extrabold mb-6 text-[#ba68c8] page-title">
+                    El Aceite no es Basura: Es Oro Líquido.
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-600 mb-8">
+                    Transformando la sostenibilidad a través de la química.
+                </p>
+
+                <!-- Quienes Somos -->
+                <div class="mt-12 text-left p-6 bg-gray-50 rounded-xl">
+                    <h3 class="text-2xl font-semibold mb-3 section-heading text-[#f06292]">Quiénes Somos</h3>
+                    <p class="text-lg text-gray-700">
+                        Somos estudiantes del **6º B de Secundaria** del **Colegio Juana Azurduy de Padilla**. Este proyecto,
+                        "Jabón ReciClean", es una iniciativa de emprendimiento presentada como parte de nuestros trabajos finales de la unidad educativa.
+                    </p>
+                    <p class="text-lg font-medium mt-2 text-gray-700">
+                        **Integrantes:** Noemi Calderon, Sahory Cordova Alba y  Yurem Castillo Cuenca.
+                    </p>
+                </div>
+
+                <!-- Objetivos -->
+                <div class="mt-8 text-left p-6 bg-gray-50 rounded-xl">
+                    <h3 class="text-2xl font-semibold mb-3 section-heading text-[#f06292]">Nuestros Objetivos</h3>
+                    <ul class="list-disc list-inside text-lg text-gray-700 space-y-2">
+                        <li>**Impacto Ambiental:** Demostrar cómo el aceite de cocina usado, un gran contaminante de cuerpos de agua, puede ser **reciclado** de manera efectiva.</li>
+                        <li>**Emprendimiento Sostenible:** Convertir un desecho en un producto de alto valor y necesidad: el jabón.</li>
+                        <li>**Educación Química:** Ilustrar el proceso de **saponificación** como una herramienta práctica y cotidiana de la química.</li>
+                        <li>**Conciencia:** Promover la cultura del reciclaje y el consumo responsable en nuestra comunidad.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Sección de HISTORIA DEL JABÓN (Inicialmente oculta) -->
+        <section id="historia" class="pt-16 hidden">
+            <div class="content-card p-8 md:p-12 rounded-2xl">
+                <h2 class="text-4xl font-extrabold mb-8 text-[#ba68c8] section-heading">Historia: De la Ceniza a la Innovación Sostenible</h2>
+
+                <div class="md:flex md:space-x-8">
+                    <div class="md:w-1/2">
+                        <p class="text-lg mb-4 text-gray-700 leading-relaxed">
+                            La historia del jabón se remonta a miles de años, mucho antes de que se comprendieran los principios de la química. Los primeros registros, que datan de la antigua Babilonia (2800 a.C.), ya mencionan una sustancia jabonosa obtenida a partir de grasas animales y cenizas de madera, una mezcla que intuitivamente realizaba la saponificación.
+                        </p>
+                        <p class="text-lg mb-4 text-gray-700 leading-relaxed">
+                            Una leyenda romana popular ubica el origen en el Monte Sapo, donde se sacrificaban animales. La lluvia arrastraba la grasa animal derretida, mezclándola con la ceniza de los fuegos ceremoniales. Esta mezcla fluía hacia el río Tíber, donde las mujeres notaron que facilitaba la limpieza de su ropa.
+                        </p>
+                        <p class="text-lg mb-4 text-gray-700 font-medium leading-relaxed">
+                            Durante la Edad Media, la producción de jabón fue un arte. Se utilizaban grasas, sebo y aceites vegetales, combinados con lejías cáusticas provenientes de la quema de vegetales y algas. La calidad y consistencia del jabón era una prueba de la habilidad del artesano.
+                        </p>
+                    </div>
+                    <div class="md:w-1/2 mt-6 md:mt-0">
+                        <div class="rounded-xl overflow-hidden shadow-xl border border-gray-200">
+                             <img src="https://placehold.co/800x450/f06292/ffffff?text=Antiguo+Proceso+de+Fabricación" alt="Imagen histórica de fabricación de jabón" class="w-full h-auto object-cover">
+                        </div>
+                        <p class="text-sm text-gray-500 mt-2 text-center">Ilustración: Proceso tradicional de obtención de jabón (Grasas + Cenizas).</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-4 border-t border-gray-200">
+                    <h3 class="text-2xl font-semibold mb-3 text-[#f06292]">La Evolución Química</h3>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        No fue hasta 1791 que el químico francés Nicolas Leblanc descubrió un método para fabricar carbonato de sodio (soda), un ingrediente esencial para la lejía. Posteriormente, en 1823, el químico Michel Eugène Chevreul identificó los triglicéridos como la composición de las grasas y explicó científicamente la reacción de saponificación, sentando las bases de la fabricación moderna de jabón. Hoy, este conocimiento nos permite ir un paso más allá, promoviendo el reciclaje y la sostenibilidad.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Sección de MATERIALES E INGREDIENTES (Inicialmente oculta) -->
+        <section id="materiales" class="pt-16 hidden">
+            <div class="content-card p-8 md:p-12 rounded-2xl">
+                <h2 class="text-4xl font-extrabold mb-8 text-[#ba68c8] section-heading">Materiales e Ingredientes Esenciales</h2>
+
+                <div class="grid md:grid-cols-2 gap-8 text-lg">
+                    <!-- Ingredientes -->
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-4 text-[#f06292]">Ingredientes (La Base Química)</h3>
+                        <ul class="space-y-3">
+                            <li class="p-3 bg-red-50 rounded-lg shadow-sm border-l-4 border-red-400">
+                                **Aceite de cocina reciclado:** Fuente de triglicéridos (la grasa). ¡El residuo que vamos a transformar!
+                            </li>
+                            <li class="p-3 bg-blue-50 rounded-lg shadow-sm border-l-4 border-blue-400">
+                                **Hidróxido de Sodio (Sosa Cáustica - NaOH):** La base fuerte indispensable para la saponificación.
+                            </li>
+                            <li class="p-3 bg-green-50 rounded-lg shadow-sm border-l-4 border-green-400">
+                                **Agua Destilada:** Para disolver la sosa y crear la lejía.
+                            </li>
+                            <li class="p-3 bg-purple-50 rounded-lg shadow-sm border-l-4 border-purple-400">
+                                **Aditivos:** Esencias aromáticas (opcional), colorantes naturales o aceites esenciales para propiedades añadidas.
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Materiales -->
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-4 text-[#f06292]">Materiales (Equipo de Seguridad y Elaboración)</h3>
+                        <ul class="space-y-3">
+                            <li class="p-3 bg-gray-50 rounded-lg shadow-sm border-l-4 border-gray-400">
+                                **Equipo de Seguridad (ESENCIAL):** Guantes, gafas de protección y barbijo (la sosa es cáustica).
+                            </li>
+                            <li class="p-3 bg-gray-50 rounded-lg shadow-sm border-l-4 border-gray-400">
+                                **Utensilios de Plástico o Acero Inoxidable:** Termómetro, balanza de precisión, recipientes de medición.
+                            </li>
+                            <li class="p-3 bg-gray-50 rounded-lg shadow-sm border-l-4 border-gray-400">
+                                **Batidora de Inmersión:** Para acelerar la mezcla y alcanzar el punto de traza.
+                            </li>
+                            <li class="p-3 bg-gray-50 rounded-lg shadow-sm border-l-4 border-gray-400">
+                                **Moldes:** Para dar forma final a las barras de jabón.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-8 text-center">
+                    <i class="fas fa-hand-sparkles text-6xl text-[#ba68c8]"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Sección del PROCESO DE SAPONIFICACIÓN (Inicialmente oculta) -->
+        <section id="saponificacion" class="pt-16 hidden">
+            <div class="content-card p-8 md:p-12 rounded-2xl">
+                <h2 class="text-4xl font-extrabold mb-8 text-[#ba68c8] section-heading">Proceso Clave: La Saponificación</h2>
+
+                <p class="text-lg mb-6 text-gray-700 leading-relaxed font-medium">
+                    La saponificación es la reacción química fundamental en la fabricación del jabón. Es un proceso de hidrólisis de un éster (la grasa o aceite) en medio básico (la sosa cáustica), resultando en la formación de dos productos: **jabón** (una sal de ácido graso) y **glicerina** (un alcohol).
+                </p>
+
+                <!-- Diagrama de la reacción -->
+                <div class="my-8 flex justify-center">
+                    <!-- Aquí podrías insertar una representación de la reacción química si la tuvieras -->
+                    <div class="text-center p-4 border border-dashed border-[#ba68c8] rounded-lg bg-purple-50 w-full max-w-lg">
+                        <p class="text-lg font-bold text-[#ba68c8]">REACCIÓN DE SAPONIFICACIÓN</p>
+                        <p class="text-sm text-gray-600 mt-1">Triglicérido + NaOH $\to$ Jabón + Glicerina</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mt-6">
+                    <div class="p-5 bg-pink-100 rounded-xl border-t-4 border-[#f06292]">
+                        <h4 class="text-xl font-bold mb-2 text-[#ba68c8]">Paso 1: Preparación de la Lejía</h4>
+                        <p class="text-gray-700 text-sm">El hidróxido de sodio (sosa) se disuelve en el agua destilada. Esta reacción es altamente exotérmica, liberando mucho calor, por lo que debe hacerse con extrema precaución y en un área ventilada.</p>
+                    </div>
+                    <div class="p-5 bg-purple-100 rounded-xl border-t-4 border-[#ba68c8]">
+                        <h4 class="text-xl font-bold mb-2 text-[#f06292]">Paso 2: La Mezcla y la Traza</h4>
+                        <p class="text-gray-700 text-sm">Cuando la lejía y el aceite alcanzan temperaturas similares (generalmente entre 40-50°C), se combinan. La mezcla se bate hasta que comienza a espesarse (el punto de "traza"), indicando que la saponificación ha comenzado.</p>
+                    </div>
+                    <div class="p-5 bg-pink-100 rounded-xl border-t-4 border-[#f06292]">
+                        <h4 class="text-xl font-bold mb-2 text-[#ba68c8]">Paso 3: Curado y Resultado</h4>
+                        <p class="text-gray-700 text-sm">El jabón se vierte en moldes y se deja reposar durante 24-48 horas. Luego se desmolda y se deja "curar" al aire por 4-6 semanas. Durante este tiempo, el proceso químico finaliza y el exceso de sosa se neutraliza, haciendo que el jabón sea seguro y suave de usar.</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center p-4 border border-gray-200 rounded-xl bg-gray-50">
+                    <p class="text-lg font-bold text-red-600">¡ADVERTENCIA!</p>
+                    <p class="text-base text-gray-700">El trabajo con Hidróxido de Sodio requiere el uso obligatorio de equipo de protección personal. No realizar este proceso sin supervisión adulta y en un entorno seguro.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Sección de LA RELACIÓN CON LA QUÍMICA (Inicialmente oculta) -->
+        <section id="quimica" class="pt-16 hidden">
+            <div class="content-card p-8 md:p-12 rounded-2xl">
+                <h2 class="text-4xl font-extrabold mb-8 text-[#ba68c8] section-heading">Jabón y Química: El Poder de la Micela</h2>
+
+                <p class="text-lg mb-6 text-gray-700 leading-relaxed">
+                    El jabón no solo es un producto final; es un ejemplo brillante de la química aplicada. Su efectividad se basa en su estructura molecular única y el concepto de **micelización**.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-3 text-[#f06292]">La Estructura Anfipática</h3>
+                        <ul class="list-disc list-inside space-y-3 text-lg text-gray-700">
+                            <li>**Cabeza Hidrofílica:** La parte polar de la molécula de jabón que ama el agua (soluble en agua).</li>
+                            <li>**Cola Lipofílica (o Hidrofóbica):** La parte no polar que ama la grasa y el aceite (soluble en grasa/aceite).</li>
+                        </ul>
+                        <p class="mt-4 text-lg text-gray-700 font-medium">
+                            Esta doble naturaleza (anfipática) permite que el jabón actúe como un **agente tensioactivo** o emulsionante, uniendo sustancias que normalmente no se mezclarían, como el agua y el aceite.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-3 text-[#f06292]">El Milagro de la Limpieza (Micela)</h3>
+                        <p class="text-lg text-gray-700 mb-4">
+                            Cuando frotamos jabón, las colas lipofílicas se incrustan en las gotas de grasa y suciedad. Cientos de moléculas de jabón se agrupan, formando una **micela**, una esfera con la suciedad atrapada en su centro y las cabezas hidrofílicas orientadas hacia el agua circundante.
+                        </p>
+                        <p class="text-lg text-gray-700">
+                            Gracias a la micela, la suciedad grasa se vuelve soluble en agua y puede ser fácilmente arrastrada por el enjuague.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-10 text-center">
+                    <i class="fas fa-atom text-6xl text-[#ba68c8]"></i>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página (Footer) -->
+    <footer class="bg-gray-900 text-white mt-16 p-8">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <p class="text-sm">
+                &copy; 2025 Proyecto JABÓN ReciClean| Colegio: Juana Azurduy de Padilla
+            </p>
+
+            <!-- Contacto WhatsApp -->
+            <div class="mt-4 md:mt-0">
+                <p class="text-sm mb-2">¿Dudas o interesados en el proceso? ¡Contáctanos!</p>
+                <a href="https://wa.me/59172693895" target="_blank" class="flex items-center justify-center md:justify-start space-x-2 text-xl hover:text-[#25D366] transition duration-300">
+                    <i class="fab fa-whatsapp text-3xl text-[#25D366]"></i>
+                    <span class="text-base font-semibold"></span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script para generar Partículas Animadas de Fondo (Efecto de Química) -->
+    <script>
+        const container = document.getElementById('background-container');
+        const particleCount = 80; // Número de partículas
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+
+            // Posición, tamaño y duración aleatorios
+            const size = Math.random() * 8 + 4; // 4px a 12px
+            const duration = Math.random() * 10 + 15; // 15s a 25s
+            const delay = Math.random() * 10; // Hasta 10s de retraso
+
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${Math.random() * 100}vw`;
+            particle.style.bottom = `-${size}px`; // Empieza debajo de la pantalla
+            particle.style.animation = `flow ${duration}s linear infinite`;
+            particle.style.animationDelay = `-${delay}s`;
+
+            container.appendChild(particle);
+        }
+
+        // Generar partículas
+        for (let i = 0; i < particleCount; i++) {
+            createParticle();
+        }
+
+        // Función para manejar el scroll y activar/desactivar la sombra del header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-xl');
+            } else {
+                header.classList.remove('shadow-xl');
+            }
+        });
+    </script>
+    
+    <!-- NUEVO SCRIPT DE ENRUTAMIENTO (Simulación de múltiples páginas) -->
+    <script>
+        // Función para manejar el cambio de contenido basado en el hash de la URL
+        function renderContent() {
+            // 1. Determinar la ruta actual (por defecto '#inicio')
+            const hash = window.location.hash || '#inicio';
+            const route = hash.substring(1); // Obtener el ID de la sección sin '#'
+
+            // 2. Ocultar todas las secciones de contenido
+            document.querySelectorAll('main section').forEach(section => {
+                section.classList.add('hidden');
+                // Quitar las clases de centrado que solo usa la sección 'inicio'
+                section.classList.remove('flex', 'flex-col', 'justify-center', 'items-center');
+            });
+
+            // 3. Mostrar la sección activa
+            const activeSection = document.getElementById(route);
+            if (activeSection) {
+                activeSection.classList.remove('hidden');
+
+                // Aplicar clases de centrado solo a la sección 'inicio'
+                if (route === 'inicio') {
+                    activeSection.classList.add('flex', 'flex-col', 'justify-center', 'items-center');
+                }
+            }
+
+            // 4. Actualizar el estado activo en la barra de navegación (efecto visual)
+            document.querySelectorAll('#navbar a').forEach(link => {
+                const linkHash = link.getAttribute('href');
+                // Resetear estilo
+                link.classList.remove('font-extrabold', 'text-[#f06292]');
+                link.classList.add('font-medium', 'text-gray-800');
+
+                // Aplicar estilo activo
+                if (linkHash === hash) {
+                    link.classList.add('font-extrabold', 'text-[#f06292]');
+                    link.classList.remove('font-medium', 'text-gray-800');
+                }
+            });
+
+            // 5. Mover el foco al inicio del contenido para un efecto de "página nueva"
+            window.scrollTo(0, 0);
+        }
+
+        // Event Listeners para la navegación y carga inicial
+        document.querySelectorAll('#navbar a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetHash = this.getAttribute('href');
+                
+                // Actualiza el hash de la URL para que se pueda compartir el enlace directo
+                history.pushState(null, null, targetHash);
+                renderContent(); // Llama a la función para cambiar la vista
+            });
+        });
+
+        window.addEventListener('load', renderContent); // Carga la vista correcta al iniciar
+        window.addEventListener('hashchange', renderContent); // Maneja los botones de Atrás/Adelante del navegador
+    </script>
+
+</body>
+</html>
